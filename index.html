@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16834a"><title>Smart Zone</title>
+<style>
+:root{--green:#16834a;--deep:#086536;--pale:#eaf7ef;--ink:#173326;--muted:#718278;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0d713d,#26a45e);color:white;padding:22px 18px 26px;border-radius:0 0 26px 26px;box-shadow:0 8px 24px #0b6d3a24}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:23px;font-weight:900;border:1px solid #ffffff55}.brand h1{margin:0;font-size:23px;letter-spacing:.2px}.brand small{opacity:.85}.tagline{margin:18px 0 14px;font-size:21px;font-weight:750}.search{display:flex;background:white;border-radius:15px;padding:0 14px;align-items:center;gap:9px}.search span{font-size:18px;color:var(--green)}input{border:0;outline:0;width:100%;padding:15px 0;font-size:15px;color:var(--ink)}
+main{max-width:760px;margin:auto;padding:18px 16px 92px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:21px 2px 12px}.section-head h2{font-size:18px;margin:0}.section-head small{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.cat{background:white;border:1px solid #e6eee8;border-radius:17px;padding:15px 5px;text-align:center;cursor:pointer;color:var(--ink);font:inherit}.cat .emoji{font-size:25px;display:block;margin-bottom:7px}.cat b{font-size:12px}
+.banner{margin-top:18px;background:linear-gradient(110deg,#dff4e6,#f2fbf4);border:1px solid #d7efdf;border-radius:19px;padding:17px;display:flex;justify-content:space-between;align-items:center}.banner strong{font-size:17px}.banner p{margin:5px 0 0;color:#52705d;font-size:13px}.banner .rocket{font-size:34px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.item{background:white;border:1px solid #e7eee9;border-radius:17px;padding:13px;display:flex;align-items:center;gap:11px;min-width:0}.appicon{width:45px;height:45px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:23px;flex:none}.details{min-width:0;flex:1}.details b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.details small{color:var(--muted);font-size:11px}.open{display:block;color:var(--green);font-size:11px;font-weight:750;text-decoration:none;margin-top:4px}.empty{display:none;text-align:center;color:var(--muted);padding:24px}
+.online-search{display:none;margin:0 0 18px;background:#eaf7ef;border:1px solid #cfe9d8;border-radius:15px;padding:14px;color:var(--ink)}.online-search p{margin:0 0 10px;font-size:13px}.online-search a{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:10px 14px;border-radius:11px;font-weight:750;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #e5eee8;display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:3}nav button{border:0;background:none;color:#728078;font:inherit;font-size:11px;display:grid;gap:3px;justify-items:center;cursor:pointer}nav button span{font-size:20px}nav button.active{color:var(--green);font-weight:800}
+footer{text-align:center;color:#87958c;font-size:11px;padding:24px 8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.categories{gap:14px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">SZ</div><div><h1>Smart Zone</h1><small>Everything in one place</small></div></div><div class="tagline">Discover your digital world ✨</div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search apps, games, videos..."></label></header>
+<main>
+<div class="section-head"><h2>Explore categories</h2><small>Choose a section</small></div>
+<div class="categories">
+<button class="cat" data-filter="Apps"><span class="emoji">📱</span><b>Apps</b></button><button class="cat" data-filter="Games"><span class="emoji">🎮</span><b>Games</b></button><button class="cat" data-filter="Videos"><span class="emoji">🎬</span><b>Videos</b></button><button class="cat" data-filter="Social"><span class="emoji">💬</span><b>Social</b></button>
+</div>
+<div class="banner"><div><strong>Welcome to Smart Zone</strong><p>Find trusted apps and entertainment in one place.</p></div><div class="rocket">🚀</div></div>
+<div class="section-head"><h2 id="listTitle">Popular picks</h2><small id="count"></small></div>
+<div class="grid" id="items">
+<div class="item" data-cat="Apps" data-name="Google Play Store"><div class="appicon">▶️</div><div class="details"><b>Google Play Store</b><small>Apps & games · Official store</small><a class="open" href="https://play.google.com/store" target="_blank" rel="noopener">OPEN STORE ↗</a></div></div>
+<div class="item" data-cat="Apps" data-name="Google Maps"><div class="appicon">🗺️</div><div class="details"><b>Google Maps</b><small>Navigation · Official site</small><a class="open" href="https://maps.google.com" target="_blank" rel="noopener">OPEN ↗</a></div></div>
+<div class="item" data-cat="Games" data-name="Google Play Games"><div class="appicon">🎮</div><div class="details"><b>Google Play Games</b><small>Discover Android games</small><a class="open" href="https://play.google.com/store/games" target="_blank" rel="noopener">EXPLORE ↗</a></div></div>
+<div class="item" data-cat="Videos" data-name="YouTube"><div class="appicon">▶</div><div class="details"><b>YouTube</b><small>Videos · Official site</small><a class="open" href="https://www.youtube.com" target="_blank" rel="noopener">OPEN ↗</a></div></div>
+<div class="item" data-cat="Social" data-name="WhatsApp"><div class="appicon">💬</div><div class="details"><b>WhatsApp</b><small>Messaging · Official site</small><a class="open" href="https://www.whatsapp.com" target="_blank" rel="noopener">OPEN ↗</a></div></div>
+<div class="item" data-cat="Social" data-name="Instagram"><div class="appicon">📸</div><div class="details"><b>Instagram</b><small>Social · Official site</small><a class="open" href="https://www.instagram.com" target="_blank" rel="noopener">OPEN ↗</a></div></div>
+<div class="item" data-cat="Social" data-name="TikTok"><div class="appicon">🎵</div><div class="details"><b>TikTok</b><small>Short videos · Official site</small><a class="open" href="https://www.tiktok.com" target="_blank" rel="noopener">OPEN ↗</a></div></div>
+<div class="item" data-cat="Apps" data-name="Google Chrome"><div class="appicon">🌐</div><div class="details"><b>Google Chrome</b><small>Browser · Official site</small><a class="open" href="https://www.google.com/chrome/" target="_blank" rel="noopener">OPEN ↗</a></div></div>
+</div><div class="empty" id="empty">No matching items in this demo list.</div>
+<div class="online-search" id="onlineSearch"><p>Not in this list? Search the wider Google Play catalogue online.</p><a id="onlineSearchLink" href="https://play.google.com/store/search?q=apps&c=apps" target="_blank" rel="noopener">SEARCH GOOGLE PLAY ↗</a></div>
+<footer>Smart Zone · Green & White Edition<br>Use official sources for safe downloads.</footer>
+</main>
+<nav><button class="active" data-nav="All"><span>⌂</span>Home</button><button data-nav="Apps"><span>▦</span>Apps</button><button data-nav="Games"><span>🎮</span>Games</button><button data-nav="Videos"><span>▶</span>Videos</button><button data-nav="Social"><span>♡</span>Social</button></nav>
+<script>
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.item')],empty=document.getElementById('empty'),title=document.getElementById('listTitle'),count=document.getElementById('count'),onlineSearch=document.getElementById('onlineSearch'),onlineSearchLink=document.getElementById('onlineSearchLink');let category='All';
+function update(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(category==='All'||c.dataset.cat===category)&&c.dataset.name.toLowerCase().includes(q);c.style.display=ok?'flex':'none';if(ok)shown++});empty.style.display=shown?'none':'block';onlineSearch.style.display=q?'block':'none';onlineSearchLink.href='https://play.google.com/store/search?q='+encodeURIComponent(search.value.trim())+'&c='+(category==='Games'?'games':'apps');count.textContent=shown+' in this list';title.textContent=category==='All'?'Popular picks':category+' picks'}
+search.addEventListener('input',update);
+function setCategory(c){category=c;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===c));update()}
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.filter)));
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>setCategory(b.dataset.nav)));
+update();
+</script></body></html>
